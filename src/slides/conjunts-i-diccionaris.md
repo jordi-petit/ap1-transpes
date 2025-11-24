@@ -49,16 +49,15 @@ class: center, middle
 
   - L'ordre és arbitrari.
 
+    ```python
+    >>> vocals = {'a', 'e', 'i', 'o', 'u'}
+    >>> vocals
+    {'a', 'o', 'i', 'e', 'u'}
 
-  ```python
-  >>> vocals = {'a', 'e', 'i', 'o', 'u'}
-  >>> vocals
-  {'a', 'o', 'i', 'e', 'u'}
-
-  >>> nombres = {10, 20, 10, 30, 10, 20, 40, 50}
-  >>> nombres
-  {50, 20, 40, 10, 30}
-  ```
+    >>> nombres = {10, 20, 10, 30, 10, 20, 40, 50}
+    >>> nombres
+    {50, 20, 40, 10, 30}
+    ```
 
   - El conjunt buit es crea amb `set()` o, millor, `set[tipus]()`.
 
@@ -67,7 +66,6 @@ class: center, middle
 # Funcions predefinides
 
   - `len()`: Retorna el nombre d'elements (cardinal).
-
 
   ```python
   >>> len({8, 3, 4, 5, 1})
@@ -79,7 +77,6 @@ class: center, middle
   ```
 
   - `min()`, `max()`, `sum()`: Retornen el mínim, màxim i la suma.
-
 
   ```python
   >>> min({8, 6, 3, 4, 6, 1})
@@ -99,7 +96,6 @@ class: center, middle
   - Intersecció: `&`
 
   - Diferència: `-`
-
 
   ```python
   >>> {1, 2, 3} | {2, 3, 4}
@@ -122,7 +118,6 @@ class: center, middle
 
   - `>=`: Superconjunt.
 
-
   ```python
   >>> {1} == {1, 1}
   True
@@ -133,7 +128,6 @@ class: center, middle
   ```
 
   - `in` / `not in`: Comprova si un element pertany al conjunt.
-
 
   ```python
   >>> "oca" in {"conill", "xai", "oca", "anec"}
@@ -153,7 +147,6 @@ class: center, middle
   - `.discard(x)`: Treu `x`. No fa res si no hi és.
 
   - `.pop()`: Elimina i retorna un element arbitrari.
-
 
   ```python
   >>> c = {10, 20, 30}
@@ -179,7 +172,6 @@ class: center, middle
   - Es garanteix que es visiten tots els elements.
 
   - L'**ordre** en què es visiten és **indefinit**.
-
 
   ```python
   notes = {'do', 're', 'mi', 'fa', 'sol', 'la', 'si', 'do'}
@@ -233,7 +225,6 @@ def retorna_poder(jugador: str, daus: set[int]) -> float:
 
   - `list(conjunt)`: Converteix un conjunt en una llista (ordre arbitrari).
 
-
   ```python
   >>> set([10, 20, 10])
   {10, 20}
@@ -256,7 +247,6 @@ def retorna_poder(jugador: str, daus: set[int]) -> float:
 
   - S'utilitzen claus `{}` en lloc de claudàtors `[]`.
 
-
   ```python
   >>> {2**n for n in range(9)}
   {32, 1, 2, 64, 4, 128, 256, 8, 16}
@@ -275,29 +265,27 @@ def retorna_poder(jugador: str, daus: set[int]) -> float:
 
   - Es manipulen a través de referències. L'assignació no crea una còpia.
 
-
-```python
->>> c1 = {1, 2, 3}
->>> c2 = c1
->>> c1.add(4)
->>> c1
-{1, 2, 3, 4}
->>> c2
-{1, 2, 3, 4}
-```
+  ```python
+  >>> c1 = {1, 2, 3}
+  >>> c2 = c1
+  >>> c1.add(4)
+  >>> c1
+  {1, 2, 3, 4}
+  >>> c2
+  {1, 2, 3, 4}
+  ```
 
   - Per crear una còpia independent, s'utilitza el mètode `.copy()`.
 
-
-```python
->>> c1 = {1, 2, 3}
->>> c2 = c1.copy()
->>> c1.add(4)
->>> c1
-{1, 2, 3, 4}
->>> c2
-{1, 2, 3}
-```
+  ```python
+  >>> c1 = {1, 2, 3}
+  >>> c2 = c1.copy()
+  >>> c1.add(4)
+  >>> c1
+  {1, 2, 3, 4}
+  >>> c2
+  {1, 2, 3}
+  ```
 
 ---
 
@@ -328,7 +316,6 @@ Comparació de la solució amb conjunts vs. llistes per al problema de les parau
 
   - **Versió amb llistes**:
 
-
   ```python
   paraules: list[str] = []
   for paraula in tokens(str):
@@ -352,7 +339,6 @@ Objectiu: Donada una llista amb números de `0` a `n-1` (excepte un), trobar el 
 
   - **Solució ineficient amb llistes**:
 
-
   ```python
   def quin_falta(L: list[int], n: int) -> int:
       for i in range(n):
@@ -367,7 +353,6 @@ Objectiu: Donada una llista amb números de `0` a `n-1` (excepte un), trobar el 
 
   - **Solució 1: Eliminant elements del conjunt**
 
-
   ```python
   def quin_falta(L: list[int], n: int) -> int:
       s = set(range(n))
@@ -378,7 +363,6 @@ Objectiu: Donada una llista amb números de `0` a `n-1` (excepte un), trobar el 
   ```
 
   - **Solució 2: Amb diferència de conjunts**
-
 
   ```python
   def quin_falta(L: list[int], n: int) -> int:
@@ -418,7 +402,6 @@ class: center, middle
 
   - S'escriuen entre claus `{}` amb parells `clau: valor`.
 
-
   ```python
   >>> catala_angles = {'casa': 'house', 'gos': 'dog', 'gat': 'cat'}
   >>> catala_angles
@@ -439,7 +422,6 @@ class: center, middle
 
   - `k in d`: Comprova si la clau `k` existeix al diccionari `d`.
 
-
   ```python
   >>> nombres = {1: 'un', 2: 'dos', 3: 'tres', 4: 'quatre'}
   >>> 3 in nombres
@@ -451,7 +433,6 @@ class: center, middle
   - `d[k]`: Accedeix al valor associat a la clau `k`. Dóna `KeyError` si la clau no existeix.
 
   - `d[k] = v`: Assigna (o sobreescriu) el valor `v` a la clau `k`.
-
 
   ```python
   >>> nombres[2] = 'two'
@@ -468,7 +449,6 @@ class: center, middle
 
   - `d.get(k, x)`: Retorna `d[k]` si `k` existeix, altrament retorna el valor per defecte `x`.
 
-
   ```python
   >>> notes = {'do':'C', 're':'D', 'mi':'E'}
   >>> print(notes.get('do', None))
@@ -478,7 +458,6 @@ class: center, middle
   ```
 
   - `del d[k]`: Esborra la clau `k` i el seu valor associat. Dóna `KeyError` si la clau no existeix.
-
 
   ```python
   >>> nombres = {1: 'un', 3: 'tres', 4: 'quatre'}
@@ -497,7 +476,6 @@ class: center, middle
 
   - `.items()`: Retorna els parells (clau, valor) en forma de tuples.
 
-
   ```python
   >>> nombres = {1: 'un', 2: 'two', 3: 'tres'}
   >>> nombres.keys()
@@ -515,7 +493,6 @@ class: center, middle
 # Recórrer un diccionari
 
   - Es pot iterar sobre les claus, valors o ítems.
-
 
   ```python
   nombres = {1: 'un', 2: 'dos', 3: 'tres'}
@@ -547,7 +524,6 @@ class: center, middle
 
   - Cal anotar el tipus en crear diccionaris buits o en paràmetres de funcions.
 
-
   ```python
   # No cal anotar, es dedueix
   d1: dict[int, int] = {1:1, 2:4}
@@ -568,7 +544,6 @@ class: center, middle
 
   - La sintaxi és `{clau: valor for ...}`.
 
-
   ```python
   >>> {n : n * n for n in range(10) if n % 2 == 0}
   {0: 0, 2: 4, 4: 16, 6: 36, 8: 64}
@@ -584,27 +559,25 @@ class: center, middle
 
   - Es manipulen a través de referències.
 
-
-```python
->>> d1 = {1:1, 2:2}
->>> d2 = d1
->>> d1[3] = 3
->>> d2
-{1: 1, 2: 2, 3: 3}
-```
+  ```python
+  >>> d1 = {1:1, 2:2}
+  >>> d2 = d1
+  >>> d1[3] = 3
+  >>> d2
+  {1: 1, 2: 2, 3: 3}
+  ```
 
   - Per fer una còpia independent, s'utilitza `.copy()`.
 
-
-```python
->>> d1 = {1:1, 2:2}
->>> d2 = d1.copy()
->>> d1[3] = 3
->>> d1
-{1: 1, 2: 2, 3: 3}
->>> d2
-{1: 1, 2: 2}
-```
+  ```python
+  >>> d1 = {1:1, 2:2}
+  >>> d2 = d1.copy()
+  >>> d1[3] = 3
+  >>> d1
+  {1: 1, 2: 2, 3: 3}
+  >>> d2
+  {1: 1, 2: 2}
+  ```
 
 **Atenció**: `.copy()` fa una còpia superficial (les referències als objectes interns es mantenen).
 
@@ -694,21 +667,3 @@ def escriure_documents(index: Index, par: str) -> None:
         print(f'La paraula {par} no apareix en cap document.')
 ```
 
-
----
-
-class: center, middle
-
-## Referències
-
-# Conjunts i diccionaris
-
----
-
-# Referències
-
-- Els conjunt i diccionaris són objectes.
-
-- Per tant, es manipulen a través de referències.
-
-- Es pot usar `.copy()` per fer-ne còpies del nivell extern (*shallow copy*).
