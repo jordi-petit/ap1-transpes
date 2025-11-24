@@ -14,11 +14,22 @@ Departament de Ciències de la Computació
 <br>Universitat Politècnica de Catalunya
 
 
+
+
+---
+
+class: center, middle
+
+## Conjunts
+
+# Conjunts i diccionaris
+
 ---
 
 # Conjunts
 
-\<img src='./conjunts.png' style='height: 8em; float: right; margin: 2em 0 1em 1em;'/\>
+<img src='./img/conjunts-i-diccionaris/conjunts.png' style='height: 8em; '>
+
 
   - Una col·lecció d’elements **sense repeticions**.
 
@@ -38,19 +49,18 @@ Departament de Ciències de la Computació
 
   - L'ordre és arbitrari.
 
-<!-- end list -->
 
-```python
->>> vocals = {'a', 'e', 'i', 'o', 'u'}
->>> vocals
-{'a', 'o', 'i', 'e', 'u'}
+  ```python
+  >>> vocals = {'a', 'e', 'i', 'o', 'u'}
+  >>> vocals
+  {'a', 'o', 'i', 'e', 'u'}
 
->>> nombres = {10, 20, 10, 30, 10, 20, 40, 50}
->>> nombres
-{50, 20, 40, 10, 30}
-```
+  >>> nombres = {10, 20, 10, 30, 10, 20, 40, 50}
+  >>> nombres
+  {50, 20, 40, 10, 30}
+  ```
 
-  - El conjunt buit es crea amb `set()`.
+  - El conjunt buit es crea amb `set()` o, millor, `set[tipus]()`.
 
 ---
 
@@ -58,29 +68,27 @@ Departament de Ciències de la Computació
 
   - `len()`: Retorna el nombre d'elements (cardinal).
 
-<!-- end list -->
 
-```python
->>> len({8, 3, 4, 5, 1})
-5
->>> len(set())      # set() és el conjunt buit
-0
->>> len({66, 66})   # {66, 66} és el mateix que {66}
-1
-```
+  ```python
+  >>> len({8, 3, 4, 5, 1})
+  5
+  >>> len(set())      # set() és el conjunt buit
+  0
+  >>> len({66, 66})   # {66, 66} és el mateix que {66}
+  1
+  ```
 
   - `min()`, `max()`, `sum()`: Retornen el mínim, màxim i la suma.
 
-<!-- end list -->
 
-```python
->>> min({8, 6, 3, 4, 6, 1})
-1
->>> max({3.14, 2.78, 1.0})
-3.14
->>> sum({3.14, 2.78, 1.0})
-6.92
-```
+  ```python
+  >>> min({8, 6, 3, 4, 6, 1})
+  1
+  >>> max({3.14, 2.78, 1.0})
+  3.14
+  >>> sum({3.14, 2.78, 1.0})
+  6.92
+  ```
 
 ---
 
@@ -92,18 +100,17 @@ Departament de Ciències de la Computació
 
   - Diferència: `-`
 
-<!-- end list -->
 
-```python
->>> {1, 2, 3} | {2, 3, 4}
-{1, 2, 3, 4}
+  ```python
+  >>> {1, 2, 3} | {2, 3, 4}
+  {1, 2, 3, 4}
 
->>> {1, 2, 3} & {2, 3, 4}
-{2, 3}
+  >>> {1, 2, 3} & {2, 3, 4}
+  {2, 3}
 
->>> {1, 2, 3} - {2, 3, 4}
-{1}
-```
+  >>> {1, 2, 3} - {2, 3, 4}
+  {1}
+  ```
 
 ---
 
@@ -115,27 +122,25 @@ Departament de Ciències de la Computació
 
   - `>=`: Superconjunt.
 
-<!-- end list -->
 
-```python
->>> {1} == {1, 1}
-True
->>> {1} <= {1, 2}
-True
->>> {1} >= {1, 2}
-False
-```
+  ```python
+  >>> {1} == {1, 1}
+  True
+  >>> {1} <= {1, 2}
+  True
+  >>> {1} >= {1, 2}
+  False
+  ```
 
   - `in` / `not in`: Comprova si un element pertany al conjunt.
 
-<!-- end list -->
 
-```python
->>> "oca" in {"conill", "xai", "oca", "anec"}
-True
->>> "gos" not in {"conill", "xai", "oca", "anec"}
-True
-```
+  ```python
+  >>> "oca" in {"conill", "xai", "oca", "anec"}
+  True
+  >>> "gos" not in {"conill", "xai", "oca", "anec"}
+  True
+  ```
 
 ---
 
@@ -149,22 +154,21 @@ True
 
   - `.pop()`: Elimina i retorna un element arbitrari.
 
-<!-- end list -->
 
-```python
->>> c = {10, 20, 30}
->>> c.add(40)
->>> c
-{40, 10, 20, 30}
->>> c.remove(10)
->>> c
-{40, 20, 30}
->>> c.remove(66)
-KeyError: 66
->>> c.discard(66)
->>> c.pop()
-40
-```
+  ```python
+  >>> c = {10, 20, 30}
+  >>> c.add(40)
+  >>> c
+  {40, 10, 20, 30}
+  >>> c.remove(10)
+  >>> c
+  {40, 20, 30}
+  >>> c.remove(66)
+  KeyError: 66
+  >>> c.discard(66)
+  >>> c.pop()
+  40
+  ```
 
 ---
 
@@ -176,25 +180,24 @@ KeyError: 66
 
   - L'**ordre** en què es visiten és **indefinit**.
 
-<!-- end list -->
 
-```python
-notes = {'do', 're', 'mi', 'fa', 'sol', 'la', 'si', 'do'}
-for nota in notes:
-    print(nota)
-```
+  ```python
+  notes = {'do', 're', 'mi', 'fa', 'sol', 'la', 'si', 'do'}
+  for nota in notes:
+      print(nota)
+  ```
 
-Resultat possible:
+  Resultat possible:
 
-```text
-la
-sol
-mi
-fa
-re
-do
-si
-```
+  ```text
+  la
+  sol
+  mi
+  fa
+  re
+  do
+  si
+  ```
 
 **Atenció**: No modifiqueu un conjunt mentre l'esteu recorrent.
 
@@ -208,7 +211,6 @@ si
 
   - Cal anotar el tipus en crear conjunts buits o en paràmetres de funcions.
 
-<!-- end list -->
 
 ```python
 # No cal anotar, es dedueix
@@ -216,6 +218,7 @@ c1: set[int] = {40, 20, 34, 12, 40}
 
 # Cal anotar el tipus del conjunt buit
 c2: set[float] = set()
+c2 = set[float]()
 
 # Cal anotar el tipus en paràmetres
 def retorna_poder(jugador: str, daus: set[int]) -> float:
@@ -230,21 +233,20 @@ def retorna_poder(jugador: str, daus: set[int]) -> float:
 
   - `list(conjunt)`: Converteix un conjunt en una llista (ordre arbitrari).
 
-<!-- end list -->
 
-```python
->>> set([10, 20, 10])
-{10, 20}
+  ```python
+  >>> set([10, 20, 10])
+  {10, 20}
 
->>> set(range(10))
-{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+  >>> set(range(10))
+  {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
 
->>> set('do re mi fa sol la si do'.split())
-{'mi', 'do', 'si', 'la', 'fa', 'sol', 're'}
+  >>> set('do re mi fa sol la si do'.split())
+  {'mi', 'do', 'si', 'la', 'fa', 'sol', 're'}
 
->>> list({10, 20, 30, 40})
-[40, 10, 20, 30]
-```
+  >>> list({10, 20, 30, 40})
+  [40, 10, 20, 30]
+  ```
 
 ---
 
@@ -254,19 +256,18 @@ def retorna_poder(jugador: str, daus: set[int]) -> float:
 
   - S'utilitzen claus `{}` en lloc de claudàtors `[]`.
 
-<!-- end list -->
 
-```python
->>> {2**n for n in range(9)}
-{32, 1, 2, 64, 4, 128, 256, 8, 16}
+  ```python
+  >>> {2**n for n in range(9)}
+  {32, 1, 2, 64, 4, 128, 256, 8, 16}
 
->>> {str(i) for i in {2,3,4,5,6} if i % 2 == 0}
-{'4', '6', '2'}
+  >>> {str(i) for i in {2,3,4,5,6} if i % 2 == 0}
+  {'4', '6', '2'}
 
->>> n = 20
->>> {(a, b, c) for a in range(1, n + 1) for b in range(a, n + 1) for c in range(b, n + 1) if a**2 + b**2 == c**2}
-{(6, 8, 10), (3, 4, 5), (8, 15, 17), (9, 12, 15), (5, 12, 13), (12, 16, 20)}
-```
+  >>> n = 20
+  >>> {(a, b, c) for a in range(1, n + 1) for b in range(a, n + 1) for c in range(b, n + 1) if a**2 + b**2 == c**2}
+  {(6, 8, 10), (3, 4, 5), (8, 15, 17), (9, 12, 15), (5, 12, 13), (12, 16, 20)}
+  ```
 
 ---
 
@@ -274,7 +275,6 @@ def retorna_poder(jugador: str, daus: set[int]) -> float:
 
   - Es manipulen a través de referències. L'assignació no crea una còpia.
 
-<!-- end list -->
 
 ```python
 >>> c1 = {1, 2, 3}
@@ -288,7 +288,6 @@ def retorna_poder(jugador: str, daus: set[int]) -> float:
 
   - Per crear una còpia independent, s'utilitza el mètode `.copy()`.
 
-<!-- end list -->
 
 ```python
 >>> c1 = {1, 2, 3}
@@ -329,15 +328,14 @@ Comparació de la solució amb conjunts vs. llistes per al problema de les parau
 
   - **Versió amb llistes**:
 
-<!-- end list -->
 
-```python
-paraules: list[str] = []
-for paraula in tokens(str):
-    paraula = paraula.lower()
-    if paraula not in paraules:
-        paraules.append(paraula)
-```
+  ```python
+  paraules: list[str] = []
+  for paraula in tokens(str):
+      paraula = paraula.lower()
+      if paraula not in paraules:
+          paraules.append(paraula)
+  ```
 
   - **Resultat de l'experiment (llibre Moby Dick)**:
       - Versió amb conjunts: **0,19 segons**.
@@ -354,15 +352,14 @@ Objectiu: Donada una llista amb números de `0` a `n-1` (excepte un), trobar el 
 
   - **Solució ineficient amb llistes**:
 
-<!-- end list -->
 
-```python
-def quin_falta(L: list[int], n: int) -> int:
-    for i in range(n):
-        if i not in L: # Aquesta cerca és lenta
-            return i
-    assert False
-```
+  ```python
+  def quin_falta(L: list[int], n: int) -> int:
+      for i in range(n):
+          if i not in L: # Aquesta cerca és lenta
+              return i
+      assert False
+  ```
 
 ---
 
@@ -370,33 +367,42 @@ def quin_falta(L: list[int], n: int) -> int:
 
   - **Solució 1: Eliminant elements del conjunt**
 
-<!-- end list -->
 
-```python
-def quin_falta(L: list[int], n: int) -> int:
-    s = set(range(n))
-    for x in L:
-        s.discard(x)
-    assert len(s) == 1
-    return s.pop()
-```
+  ```python
+  def quin_falta(L: list[int], n: int) -> int:
+      s = set(range(n))
+      for x in L:
+          s.discard(x)
+      assert len(s) == 1
+      return s.pop()
+  ```
 
   - **Solució 2: Amb diferència de conjunts**
 
-<!-- end list -->
 
-```python
-def quin_falta(L: list[int], n: int) -> int:
-    s = set(range(n)) - set(L)
-    assert len(s) == 1
-    return s.pop()
-```
+  ```python
+  def quin_falta(L: list[int], n: int) -> int:
+      s = set(range(n)) - set(L)
+      assert len(s) == 1
+      return s.pop()
+  ```
+
 
 ---
 
-# Diccionaris
+class: center, middle
 
-\<img src='./diccionaris.png' style='height: 8em; float: right; margin: 2em 0 1em 1em;'/\>
+## Diccionaris
+
+# Conjunts i diccionaris
+
+
+---
+
+<img src='./img/conjunts-i-diccionaris/diccionaris.png' style='height: 8em; '>
+
+
+# Diccionaris
 
   - Col·lecció d'elements emmagatzemats com a parells **clau-valor**.
 
@@ -412,19 +418,18 @@ def quin_falta(L: list[int], n: int) -> int:
 
   - S'escriuen entre claus `{}` amb parells `clau: valor`.
 
-<!-- end list -->
 
-```python
->>> catala_angles = {'casa': 'house', 'gos': 'dog', 'gat': 'cat'}
->>> catala_angles
-{'casa': 'house', 'gos': 'dog', 'gat': 'cat'}
+  ```python
+  >>> catala_angles = {'casa': 'house', 'gos': 'dog', 'gat': 'cat'}
+  >>> catala_angles
+  {'casa': 'house', 'gos': 'dog', 'gat': 'cat'}
 
->>> nombres = {1: 'un', 2: 'dos', 3: 'tres', 4: 'quatre'}
->>> nombres
-{1: 'un', 2: 'dos', 3: 'tres', 4: 'quatre'}
-```
+  >>> nombres = {1: 'un', 2: 'dos', 3: 'tres', 4: 'quatre'}
+  >>> nombres
+  {1: 'un', 2: 'dos', 3: 'tres', 4: 'quatre'}
+  ```
 
-  - El diccionari buit es crea amb `{}` o `dict()`.
+  - El diccionari buit es crea amb `{}` o `dict()` o, millor, `dict[t1, t2]()`.
 
 ---
 
@@ -434,30 +439,28 @@ def quin_falta(L: list[int], n: int) -> int:
 
   - `k in d`: Comprova si la clau `k` existeix al diccionari `d`.
 
-<!-- end list -->
 
-```python
->>> nombres = {1: 'un', 2: 'dos', 3: 'tres', 4: 'quatre'}
->>> 3 in nombres
-True
->>> 'dos' in nombres # Cerca només en les claus
-False
-```
+  ```python
+  >>> nombres = {1: 'un', 2: 'dos', 3: 'tres', 4: 'quatre'}
+  >>> 3 in nombres
+  True
+  >>> 'dos' in nombres # Cerca només en les claus
+  False
+  ```
 
   - `d[k]`: Accedeix al valor associat a la clau `k`. Dóna `KeyError` si la clau no existeix.
 
   - `d[k] = v`: Assigna (o sobreescriu) el valor `v` a la clau `k`.
 
-<!-- end list -->
 
-```python
->>> nombres[2] = 'two'
->>> nombres
-{1: 'un', 2: 'two', 3: 'tres', 4: 'quatre'}
->>> nombres[1000] = 'mil'
->>> nombres[1000]
-'mil'
-```
+  ```python
+  >>> nombres[2] = 'two'
+  >>> nombres
+  {1: 'un', 2: 'two', 3: 'tres', 4: 'quatre'}
+  >>> nombres[1000] = 'mil'
+  >>> nombres[1000]
+  'mil'
+  ```
 
 ---
 
@@ -465,26 +468,24 @@ False
 
   - `d.get(k, x)`: Retorna `d[k]` si `k` existeix, altrament retorna el valor per defecte `x`.
 
-<!-- end list -->
 
-```python
->>> notes = {'do':'C', 're':'D', 'mi':'E'}
->>> print(notes.get('do', None))
-C
->>> print(notes.get('ut', 'no hi és'))
-'no hi és'
-```
+  ```python
+  >>> notes = {'do':'C', 're':'D', 'mi':'E'}
+  >>> print(notes.get('do', None))
+  C
+  >>> print(notes.get('ut', 'no hi és'))
+  'no hi és'
+  ```
 
   - `del d[k]`: Esborra la clau `k` i el seu valor associat. Dóna `KeyError` si la clau no existeix.
 
-<!-- end list -->
 
-```python
->>> nombres = {1: 'un', 3: 'tres', 4: 'quatre'}
->>> del nombres[3]
->>> nombres
-{1: 'un', 4: 'quatre'}
-```
+  ```python
+  >>> nombres = {1: 'un', 3: 'tres', 4: 'quatre'}
+  >>> del nombres[3]
+  >>> nombres
+  {1: 'un', 4: 'quatre'}
+  ```
 
 ---
 
@@ -496,19 +497,18 @@ C
 
   - `.items()`: Retorna els parells (clau, valor) en forma de tuples.
 
-<!-- end list -->
 
-```python
->>> nombres = {1: 'un', 2: 'two', 3: 'tres'}
->>> nombres.keys()
-dict_keys([1, 2, 3])
+  ```python
+  >>> nombres = {1: 'un', 2: 'two', 3: 'tres'}
+  >>> nombres.keys()
+  dict_keys([1, 2, 3])
 
->>> nombres.values()
-dict_values(['un', 'two', 'tres'])
+  >>> nombres.values()
+  dict_values(['un', 'two', 'tres'])
 
->>> nombres.items()
-dict_items([(1, 'un'), (2, 'two'), (3, 'tres')])
-```
+  >>> nombres.items()
+  dict_items([(1, 'un'), (2, 'two'), (3, 'tres')])
+  ```
 
 ---
 
@@ -516,23 +516,22 @@ dict_items([(1, 'un'), (2, 'two'), (3, 'tres')])
 
   - Es pot iterar sobre les claus, valors o ítems.
 
-<!-- end list -->
 
-```python
-nombres = {1: 'un', 2: 'dos', 3: 'tres'}
+  ```python
+  nombres = {1: 'un', 2: 'dos', 3: 'tres'}
 
-# Recórrer claus
-for k in nombres.keys():
-    print(k)
+  # Recórrer claus
+  for k in nombres.keys():
+      print(k)
 
-# Recórrer valors
-for v in nombres.values():
-    print(v)
+  # Recórrer valors
+  for v in nombres.values():
+      print(v)
 
-# Recórrer parells clau-valor
-for k, v in nombres.items():
-    print(k, v)
-```
+  # Recórrer parells clau-valor
+  for k, v in nombres.items():
+      print(k, v)
+  ```
 
 **Nota**: A partir de Python 3.6, l'ordre de recorregut és el d'inserció.
 
@@ -544,21 +543,22 @@ for k, v in nombres.items():
 
   - Al sistema de tipus, `dict[K, V]` és un diccionari amb claus de tipus `K` i valors de tipus `V`.
 
+  - El tipus de les claus ha de ser **inmutable**.
+
   - Cal anotar el tipus en crear diccionaris buits o en paràmetres de funcions.
 
-<!-- end list -->
 
-```python
-# No cal anotar, es dedueix
-d1: dict[int, int] = {1:1, 2:4}
+  ```python
+  # No cal anotar, es dedueix
+  d1: dict[int, int] = {1:1, 2:4}
 
-# Cal anotar el tipus del diccionari buit
-d2: dict[int, int] = {}
+  # Cal anotar el tipus del diccionari buit
+  d2: dict[int, int] = {}
 
-# Cal anotar el tipus en paràmetres
-def pacient_amb_febra_mes_alta(dict[str, float]) -> str:
-    ...
-```
+  # Cal anotar el tipus en paràmetres
+  def pacient_amb_febra_mes_alta(dict[str, float]) -> str:
+      ...
+  ```
 
 ---
 
@@ -568,16 +568,15 @@ def pacient_amb_febra_mes_alta(dict[str, float]) -> str:
 
   - La sintaxi és `{clau: valor for ...}`.
 
-<!-- end list -->
 
-```python
->>> {n : n * n for n in range(10) if n % 2 == 0}
-{0: 0, 2: 4, 4: 16, 6: 36, 8: 64}
+  ```python
+  >>> {n : n * n for n in range(10) if n % 2 == 0}
+  {0: 0, 2: 4, 4: 16, 6: 36, 8: 64}
 
->>> nombres = {1: 'un', 2: 'dos', 3: 'tres'}
->>> {k : v.upper() for k, v in nombres.items()}
-{1: 'UN', 2: 'DOS', 3: 'TRES'}
-```
+  >>> nombres = {1: 'un', 2: 'dos', 3: 'tres'}
+  >>> {k : v.upper() for k, v in nombres.items()}
+  {1: 'UN', 2: 'DOS', 3: 'TRES'}
+  ```
 
 ---
 
@@ -585,7 +584,6 @@ def pacient_amb_febra_mes_alta(dict[str, float]) -> str:
 
   - Es manipulen a través de referències.
 
-<!-- end list -->
 
 ```python
 >>> d1 = {1:1, 2:2}
@@ -597,7 +595,6 @@ def pacient_amb_febra_mes_alta(dict[str, float]) -> str:
 
   - Per fer una còpia independent, s'utilitza `.copy()`.
 
-<!-- end list -->
 
 ```python
 >>> d1 = {1:1, 2:2}
@@ -646,11 +643,13 @@ Objectiu: Donada una paraula, trobar eficientment tots els documents que la cont
 
 Solució: Construir un **índex**.
 
+<img src='./img/conjunts-i-diccionaris/index.png' style='height: 8em; '>
+
+
   - L'índex serà un diccionari.
   - **Claus**: Les paraules.
   - **Valors**: Un conjunt amb els identificadors dels documents que contenen la paraula.
 
-<!-- end list -->
 
 ```python
 from typing import TypeAlias
@@ -694,3 +693,22 @@ def escriure_documents(index: Index, par: str) -> None:
     else:
         print(f'La paraula {par} no apareix en cap document.')
 ```
+
+
+---
+
+class: center, middle
+
+## Referències
+
+# Conjunts i diccionaris
+
+---
+
+# Referències
+
+- Els conjunt i diccionaris són objectes.
+
+- Per tant, es manipulen a través de referències.
+
+- Es pot usar `.copy()` per fer-ne còpies del nivell extern (*shallow copy*).
