@@ -78,4 +78,4 @@ Al fitxer adjunt tens un capítol de llibre sobre Python escrit en Markdown. Vul
 - 👍 [Matrius](matrius.html)
 - 👍 [Estructures](estructures.html)
 - 👍 [Generació exhaustiva](generacio-exhaustiva.html)
-- 🚧 [Conjunts i diccionaris](conjunts-i-diccionaris.html)
+- 👍 [Conjunts i diccionaris](conjunts-i-diccionaris.html)
