@@ -1,15 +1,11 @@
-Aquí teniu el contingut del capítol transformat en unes transparències en format Markdown, ideals per a una presentació de classe.
-
----
-
 # Recursivitat
 
 \<img src='././recursivitat.png' style='height: 8em; float: right; margin: 1em 0;'/\>
 
 Una funció o acció que realitza una tasca repetitiva **invocant-se a si mateixa**.
 
-  - Redueix un problema complex en problemes més senzills del mateix tipus.
-  - És una alternativa als bucles.
+- Redueix un problema complex en problemes més senzills del mateix tipus.
+- És una alternativa als bucles.
 
 ---
 
@@ -30,8 +26,8 @@ def factorial_iteratiu(n: int) -> int:
 
 ### Propietat Clau per a la Recursivitat
 
-  - $0\! = 1$
-  - Per a $n \> 0$, tenim que $n\! = (n-1)\! · n$
+- $0\! = 1$
+- Per a $n \> 0$, tenim que $n\! = (n-1)\! · n$
 
 ---
 
@@ -62,8 +58,8 @@ def factorial(n: int) -> int:
 
 ### Idea Recursiva
 
-  - **Cas Base**: Si `n == 0`, no fem res.
-  - **Cas Recursiu**: Si `n > 0`, escrivim `c` un cop i després resolem el problema per a `n-1`.
+- **Cas Base**: Si `n == 0`, no fem res.
+- **Cas Recursiu**: Si `n > 0`, escrivim `c` un cop i després resolem el problema per a `n-1`.
 
 ### Implementació 1
 
@@ -202,8 +198,8 @@ Exemple: `escriure_base(30, 4)` → `132`
 
 **Idea**: El darrer dígit és `n % b`. La resta de dígits es troben aplicant el mateix procés a `n // b`.
 
-  - Un procés iteratiu generaria els dígits en ordre invers.
-  - La recursivitat ens permet invertir l'ordre d'execució.
+- Un procés iteratiu generaria els dígits en ordre invers.
+- La recursivitat ens permet invertir l'ordre d'execució.
 
 ### Implementació
 
@@ -226,9 +222,9 @@ def escriure_base(n: int, b: int) -> None:
 
 Hi ha una relació directa entre les dues tècniques.
 
-| Inducció Matemàtica | Disseny Recursiu |
-| :--- | :--- |
-| **Cas base**: Provar que la propietat és certa per a $n=0$. | **Cas base**: Resoldre el problema per a una entrada simple (p.ex., $n=0$) directament. |
+| Inducció Matemàtica                                                      | Disseny Recursiu                                                                                                   |
+| :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| **Cas base**: Provar que la propietat és certa per a $n=0$.              | **Cas base**: Resoldre el problema per a una entrada simple (p.ex., $n=0$) directament.                            |
 | **Pas inductiu**: Suposant que és cert per a $n$, provar-ho per a $n+1$. | **Cas recursiu**: Resoldre el problema per a $n$ utilitzant la solució per a un problema més petit (p.ex., $n-1$). |
 
 Podem utilitzar la inducció per **demostrar la correctesa** de funcions recursives.
@@ -254,9 +250,8 @@ La **corba de Koch** es construeix de forma iterativa/recursiva:
 
 **Idea recursiva** per a `corba_koch(m, n)`:
 
-  - **Cas Base (n=0)**: Dibuixa una línia recta de longitud `m`.
-  - **Cas Recursiu (n\>0)**: Dibuixa 4 corbes de Koch de nivell `n-1` i mida `m/3`, amb els girs adequats.
-
+- **Cas Base (n=0)**: Dibuixa una línia recta de longitud `m`.
+- **Cas Recursiu (n\>0)**: Dibuixa 4 corbes de Koch de nivell `n-1` i mida `m/3`, amb els girs adequats.
 
 ```python
 import turtle
@@ -305,8 +300,8 @@ def main() -> None:
 
 Un arbre de nivell $n$ i mida $d$ es compon de:
 
-  - Un tronc de mida $d$.
-  - Dues branques, que són arbres de nivell $n-1$ i mida $\\frac{3}{4}d$.
+- Un tronc de mida $d$.
+- Dues branques, que són arbres de nivell $n-1$ i mida $\\frac{3}{4}d$.
 
 Un arbre de nivell 0 és buit.
 
@@ -316,13 +311,12 @@ Un arbre de nivell 0 és buit.
 
 **Idea recursiva** per a `arbre(n, d, a)`:
 
-  - **Cas Base (n=0)**: No fer res.
-  - **Cas Recursiu (n\>0)**:
-    1.  Dibuixar el tronc (`forward`).
-    2.  Girar a la dreta, dibuixar el subarbre dret (crida recursiva).
-    3.  Girar a l'esquerra, dibuixar el subarbre esquerre (crida recursiva).
-    4.  Tornar a la posició i orientació originals (`backward`).
-
+- **Cas Base (n=0)**: No fer res.
+- **Cas Recursiu (n\>0)**:
+  1.  Dibuixar el tronc (`forward`).
+  2.  Girar a la dreta, dibuixar el subarbre dret (crida recursiva).
+  3.  Girar a l'esquerra, dibuixar el subarbre esquerre (crida recursiva).
+  4.  Tornar a la posició i orientació originals (`backward`).
 
 ```python
 def arbre(n: int, d: float, a: float) -> None:
@@ -348,8 +342,8 @@ def arbre(n: int, d: float, a: float) -> None:
 
 **Regles**:
 
-  - Moure un disc a la vegada.
-  - Mai posar un disc gran sobre un de més petit.
+- Moure un disc a la vegada.
+- Mai posar un disc gran sobre un de més petit.
 
 ---
 
@@ -357,12 +351,11 @@ def arbre(n: int, d: float, a: float) -> None:
 
 Per moure $n$ discos de `ori` a `dst` usant `aux`:
 
-  - **Cas Base (n=0)**: No fer res.
-  - **Cas Recursiu (n\>0)**:
-    1.  Moure $n-1$ discos de `ori` a `aux` (usant `dst` com a auxiliar).
-    2.  Moure el disc més gran de `ori` a `dst`.
-    3.  Moure $n-1$ discos de `aux` a `dst` (usant `ori` com a auxiliar).
-
+- **Cas Base (n=0)**: No fer res.
+- **Cas Recursiu (n\>0)**:
+  1.  Moure $n-1$ discos de `ori` a `aux` (usant `dst` com a auxiliar).
+  2.  Moure el disc més gran de `ori` a `dst`.
+  3.  Moure $n-1$ discos de `aux` a `dst` (usant `ori` com a auxiliar).
 
 ```python
 def hanoi(n: int,  ori: str,  aux: str,  dst: str) -> None:
@@ -383,14 +376,14 @@ def hanoi(n: int,  ori: str,  aux: str,  dst: str) -> None:
 
 Sigui $M(n)$ el nombre de moviments necessaris.
 
-  - $M(0) = 0$
-  - $M(n) = 2 \\cdot M(n-1) + 1$
+- $M(0) = 0$
+- $M(n) = 2 \\cdot M(n-1) + 1$
 
 La solució a aquesta recurrència és:
 $$M(n) = 2^n - 1$$
 
-  - Per a $n=3$, $M(3) = 2^3 - 1 = 7$ moviments.
-  - Per a $n=5$, $M(5) = 2^5 - 1 = 31$ moviments.
-  - Per a $n=64$, $M(64) = 2^{64} - 1 \\approx 1.84 \\times 10^{19}$ moviments.
+- Per a $n=3$, $M(3) = 2^3 - 1 = 7$ moviments.
+- Per a $n=5$, $M(5) = 2^5 - 1 = 31$ moviments.
+- Per a $n=64$, $M(64) = 2^{64} - 1 \\approx 1.84 \\times 10^{19}$ moviments.
 
 Fins i tot amb un ordinador modern, trigaria segles a resoldre el problema dels 64 discos.
