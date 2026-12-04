@@ -90,8 +90,8 @@ def generar_combinacions_rec(n: int, L: list[int]) -> None:
     if len(L) == n:
         escriure(L)
     else:
-        generar_combinacions_rec(n , L + [0])
-        generar_combinacions_rec(n , L + [1])
+        generar_combinacions_rec(n, L + [0])
+        generar_combinacions_rec(n, L + [1])
 ```
 
 --
@@ -555,11 +555,11 @@ def generar_permutacions_rec(n: int, L: list[int]) -> None:
     """Escriu totes les permutacions de {1..n} que comencin amb L, per a n ≥ |L| ≥ 0."""
 
     if len(L) == n:
-        escriure(n)
+        escriure(L)
     else:
-        for x in range(1, n+1):
-            if x not L:
-                generar_permutacions_rec(n , L + [x])
+        for x in range(1, n + 1):
+            if x not in L:
+                generar_permutacions_rec(n, L + [x])
 ```
 
 ---
@@ -572,7 +572,7 @@ def generar_permutacions(n: int) -> None:
 
     L = [0 for _ in range(n)]  # els valors no són importants, la llargada sí
     usats = [False for _ in range(n + 1)]  # la posició 0 no s'utilitza
-    generar_permutacions_rec(0, L, 0, usats)
+    generar_permutacions_rec(n, L, 0, usats)
 ```
 
 ```python
@@ -998,8 +998,8 @@ def buit() -> Sudoku:
     graella = [[0 for _ in range(9)] for _ in range(9)]
     files = [[False for _ in range(10)] for _ in range(9)]
     columnes = [[False for _ in range(10)] for _ in range(9)]
-    caixes = [[False for _ in range(10)] for _ in range(9)]
-    return Sudoku(graella, files, columnes, caixes)
+    regions = [[False for _ in range(10)] for _ in range(9)]
+    return Sudoku(graella, files, columnes, regions)
 ```
 
 ---
@@ -1013,7 +1013,7 @@ def marcar_casella(s: Sudoku, i: int, j: int, v: int):
     s.graella[i][j] = v
     s.files[i][v] = True
     s.columnes[j][v] = True
-    s.caixes[regio(i, j)][v] = True
+    s.regions[regio(i, j)][v] = True
 ```
 
 ```python
@@ -1023,7 +1023,7 @@ def desmarcar_casella(s: Sudoku, i: int, j: int, v: int):
     s.graella[i][j] = 0
     s.files[i][v] = False
     s.columnes[j][v] = False
-    s.caixes[regio(i, j)][v] = False
+    s.regions[regio(i, j)][v] = False
 ```
 
 ---
@@ -1112,7 +1112,7 @@ def resol_rec(s: Sudoku, i: int, j: int) -> bool:
 def legal(s: Sudoku, i: int, j: int, v: int) -> bool:
     """Indica si és legal posar el valor v a la casella i,j de s."""
 
-    return not s.files[i][v] and not s.columnes[j][v] and not s.caixes[regio(i, j)][v]
+    return not s.files[i][v] and not s.columnes[j][v] and not s.regions[regio(i, j)][v]
 ```
 
 ---

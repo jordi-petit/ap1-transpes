@@ -47,12 +47,13 @@ from dataclasses import dataclass
 
 @dataclass
 class Pellicula:
-    identificador: int
-    titol:         str
-    director:      str
-    any:           int
-    blanc_i_negre: bool
-```
+identificador: int
+titol: str
+director: str
+any: int
+blanc_i_negre: bool
+
+````
 
 ---
 
@@ -79,7 +80,7 @@ p2 = Pellicula(
     1921,
     True,
 )
-```
+````
 
 ---
 
@@ -97,16 +98,19 @@ print(p1.titol)
 print(p2.titol)
 
 if p1.any < p2.any:
-    print("Anterior")
+print("Anterior")
 else:
-    print("Posterior")
+print("Posterior")
 
 # Modificar
+
 p2.director = "Charlie Chaplin"
 
 # Error: camp inexistent 💣
-print(p1.protagonista)  
-```
+
+print(p1.protagonista)
+
+````
 
 ---
 
@@ -124,7 +128,7 @@ print(p1.protagonista)
       * Tuples: són **immutables** (no es poden canviar els seus camps).
 
       * Estructures: són **mutables** (es poden canviar els seus camps).
-      
+
 
 ---
 
@@ -152,82 +156,82 @@ class Hora:
     h: int = 0      # hora  (0..23)
     m: int = 0      # minut (0..59)
     s: int = 0      # segon (0..59)
-```
+````
 
 ---
 
 # Rellotge: Construcció de valors
 
-  * Constructor posicional:
+- Constructor posicional:
 
-    ```python
-    migdia = Hora(12, 0, 0)
-    ```
+  ```python
+  migdia = Hora(12, 0, 0)
+  ```
 
-  * Constructor amb paràmetres anomenats:
+- Constructor amb paràmetres anomenats:
 
-    ```python
-    alarma = Hora(s=0, m=30, h=7)  # 07:30:00
-    ```
+  ```python
+  alarma = Hora(s=0, m=30, h=7)  # 07:30:00
+  ```
 
-  * Utilitzant valors per defecte:
+- Utilitzant valors per defecte:
 
-    ```python
-    alarma = Hora(m=30, h=7)    # 07:30:00, s=0 per defecte
-    alarma = Hora(7, 30)        # 07:30:00, s=0 per defecte
-    mitjanit = Hora()           # 00:00:00, h=m=s=0 per defecte
-    ```
+  ```python
+  alarma = Hora(m=30, h=7)    # 07:30:00, s=0 per defecte
+  alarma = Hora(7, 30)        # 07:30:00, s=0 per defecte
+  mitjanit = Hora()           # 00:00:00, h=m=s=0 per defecte
+  ```
 
 ---
 
 # Rellotge: Operacions (I)
 
-  * Acció per escriure una hora:
+- Acció per escriure una hora:
 
-    ```python
-    def escriure_hora(hora: Hora) -> None:
-        print(f'{hora.h:02d}:{hora.m:02d}:{hora.s:02d}')
-    ```
+  ```python
+  def escriure_hora(hora: Hora) -> None:
+      print(f'{hora.h:02d}:{hora.m:02d}:{hora.s:02d}')
+  ```
 
-  * Acció per incrementar un segon (modifica el paràmetre):
+- Acció per incrementar un segon (modifica el paràmetre):
 
-    ```python
-    def incrementar_un_segon(hora: Hora) -> None:
-        hora.s += 1
-        if hora.s == 60:
-            hora.s = 0
-            hora.m += 1
-            if hora.m == 60:
-                hora.m = 0
-                hora.h += 1
-                if hora.h == 24:
-                    hora.h = 0
-    ```
+  ```python
+  def incrementar_un_segon(hora: Hora) -> None:
+      hora.s += 1
+      if hora.s == 60:
+          hora.s = 0
+          hora.m += 1
+          if hora.m == 60:
+              hora.m = 0
+              hora.h += 1
+              if hora.h == 24:
+                  hora.h = 0
+  ```
 
 ---
 
 # Rellotge: Operacions (II)
 
-  * Funció per incrementar un segon (retorna una nova instància):
+- Funció per incrementar un segon (retorna una nova instància):
 
-  ```python
-  import dataclasses
+```python
+import dataclasses
 
-  def un_segon_mes_tard(hora: Hora) -> Hora:
-      despres = dataclasses.replace(hora)
-      despres.s += 1
-      if despres.s == 60:
-          despres.s = 0
-          despres.m += 1
-          if despres.m == 60:
-              despres.m = 0
-              despres.h += 1
-              if despres.h == 24:
-                  despres.h = 0
-      return despres
-  ```
+def un_segon_mes_tard(hora: Hora) -> Hora:
+    despres = dataclasses.replace(hora)
+    despres.s += 1
+    if despres.s == 60:
+        despres.s = 0
+        despres.m += 1
+        if despres.m == 60:
+            despres.m = 0
+            despres.h += 1
+            if despres.h == 24:
+                despres.h = 0
+    return despres
+```
 
-  Es fa una còpia amb `dataclasses.replace` per no modificar l'original.
+Es fa una còpia amb `dataclasses.replace` per no modificar l'original.
 
 ---
 
@@ -252,7 +256,6 @@ if __name__ == '__main__':
     main()
 ```
 
-
 ---
 
 class: center, middle
@@ -271,28 +274,27 @@ Volem manipular polígons simples per calcular-ne el perímetre i l'àrea.
 
 Necessitarem un tipus per a **punts** i un altre per a **polígons**.
 
-
 ---
 
 # Polígons: Tipus `Punt`
 
-  * Un punt en el pla té dues coordenades (x, y).
+- Un punt en el pla té dues coordenades (x, y).
 
-  ```python
-  @dataclass
-  class Punt:
-      x: float
-      y: float
-  ```
+```python
+@dataclass
+class Punt:
+    x: float
+    y: float
+```
 
-  * Podem definir operacions sobre punts, com la distància.
+- Podem definir operacions sobre punts, com la distància.
 
-  ```python
-  def distancia(p: Punt, q: Punt) -> float:
-      """Retorna la distància euclidiana entre dos punts."""
+```python
+def distancia(p: Punt, q: Punt) -> float:
+    """Retorna la distància euclidiana entre dos punts."""
 
-      return ((p.x - q.x) ** 2 + (p.y - q.y) ** 2) ** 0.5
-  ```
+    return ((p.x - q.x) ** 2 + (p.y - q.y) ** 2) ** 0.5
+```
 
 ---
 
@@ -300,65 +302,66 @@ Necessitarem un tipus per a **punts** i un altre per a **polígons**.
 
 <img src='./img/estructures/poligon-amb-coords.png' style='height: 10em; display: flex; margin: auto; '>
 
-* Un polígon es pot representar com una llista de vèrtexs (`Punt`).
+- Un polígon es pot representar com una llista de vèrtexs (`Punt`).
 
   ```python
-  Poligon: TypeAlias = list[Punt]   # from typing import TypeAlias
-```
+  from typing import TypeAlias
 
-* Creem un polígon com una llista d'instàncies de `Punt`.
+  Poligon: TypeAlias = list[Punt]
+  ```
+
+- Creem un polígon com una llista d'instàncies de `Punt`.
 
   ```python
   pol = [ Punt(6, 5), Punt(0, 8), Punt(-5, 3), Punt(-2, -4), Punt(6, -1) ]
   ```
 
-* Accés: `pol[2].x` retorna -5.
-      * `pol` és una `list`, `pol[2]` selecciona el segon element.
-      * `pol[2]` és un `Punt`, `.x` selecciona el seu camp `x` (un `float`).
+- Accés: `pol[2].x` retorna -5.
+  _ `pol` és una `list`, `pol[2]` selecciona el tercer element.
+  _ `pol[2]` és un `Punt`, `.x` selecciona el seu camp `x` (un `float`).
 
 ---
 
 # Polígons: Perímetre
 
-  * Sumem les distàncies entre punts consecutius, <br/>
+- Sumem les distàncies entre punts consecutius, <br/>
   incloent la distància entre el darrer i el primer.
 
-  ```python
-  def perimetre(poligon: Poligon) -> float:
-      """Retorna el perímetre d'un polígon simple."""
+```python
+def perimetre(poligon: Poligon) -> float:
+    """Retorna el perímetre d'un polígon simple."""
 
-      n = len(poligon)
-      p = distancia(poligon[-1], poligon[0])
-      for i in range(n - 1):
-          p += distancia(poligon[i], poligon[i + 1])
-      return p
-  ```
+    n = len(poligon)
+    p = distancia(poligon[-1], poligon[0])
+    for i in range(n - 1):
+        p += distancia(poligon[i], poligon[i + 1])
+    return p
+```
 
-  * Més compacte:
+- Més compacte:
 
-  ```python
-  def perimetre(poligon: Poligon) -> float:
-      n = len(poligon)
-      return sum([distancia(poligon[i], poligon[i+1]) for i in range(-1, n-1)])
-  ```
+```python
+def perimetre(poligon: Poligon) -> float:
+    n = len(poligon)
+    return sum([distancia(poligon[i], poligon[i+1]) for i in range(-1, n-1)])
+```
 
 ---
 
 # Polígons: Àrea
 
-  * Podem calcular l'àrea amb la **fórmula de Gauss**.
+- Podem calcular l'àrea amb la **fórmula de Gauss**.
 
-  ```python
-  def area(poligon: Poligon) -> float:
-      """Retorna l'àrea d'un polígon simple."""
+```python
+def area(poligon: Poligon) -> float:
+    """Retorna l'àrea d'un polígon simple."""
 
-      n = len(poligon)
-      s = poligon[n - 1].x * poligon[0].y - poligon[0].x * poligon[n - 1].y
-      for i in range(n - 1):
-          s += poligon[i].x * poligon[i + 1].y - poligon[i + 1].x * poligon[i].y
-      return s / 2
-  ```
-
+    n = len(poligon)
+    s = poligon[n - 1].x * poligon[0].y - poligon[0].x * poligon[n - 1].y
+    for i in range(n - 1):
+        s += poligon[i].x * poligon[i + 1].y - poligon[i + 1].x * poligon[i].y
+    return s / 2
+```
 
 ---
 
@@ -412,11 +415,11 @@ S'utilitza quan és més fàcil definir com comparar dos elements entre si que a
 
 Cal una funció de comparació que, donats dos valors, ha de retornar:
 
-* **Negatiu**: si el primer element és menor que el segon
+- **Negatiu**: si el primer element és menor que el segon
 
-* **Zero**: si són iguals
+- **Zero**: si són iguals
 
-* **Positiu**: si el primer element és major que el segon
+- **Positiu**: si el primer element és major que el segon
 
 ---
 
@@ -438,7 +441,7 @@ def comparacio(r1: Rectangle, r2: Rectangle) -> int:
     if a1 != a2: return a1 - a2  # Criteri 1: àrea
 
     p1, p2 = r1.amplada + r1.alçada, r2.amplada + r2.alçada
-    if p1 != p2: return p2 - p1  # Criteri 2: perímetre (invers)
+    if p1 != p2: return p2 - p1  # Criteri 2: (mig) perímetre (invers)
 
     return r1.amplada - r2.amplada # Criteri 3: amplada
 
